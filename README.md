@@ -1,4 +1,4 @@
-# Prueba tecnica - Lockton Sekuritas
+# Prueba tecnica
 
 Aplicacion web completa para gestionar usuarios y autorizar dinamicamente los menús del sistema.
 
