@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Lockton Menu Access API",
+    "version": "1.0.0",
+    "description": "API REST para autenticación, usuarios y autorización dinámica por menús."
+  },
+  "servers": [{"url": "http://localhost:3000"}],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
+    }
+  },
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "security": [],
+        "summary": "Iniciar sesión",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["username", "password"], "properties": {"username": {"type": "string"}, "password": {"type": "string"}}}}}},
+        "responses": {"200": {"description": "Inicio exitoso"}, "401": {"description": "Credenciales incorrectas"}}
+      }
+    },
+    "/api/users": {
+      "get": {"summary": "Consultar usuarios", "responses": {"200": {"description": "Lista de usuarios"}, "403": {"description": "Sin permiso"}}},
+      "post": {"summary": "Crear usuario", "responses": {"201": {"description": "Usuario creado"}, "400": {"description": "Datos inválidos"}, "409": {"description": "Usuario duplicado"}}}
+    },
+    "/api/menus": {
+      "get": {"summary": "Consultar menús", "responses": {"200": {"description": "Lista de menús"}, "403": {"description": "Sin permiso"}}}
+    },
+    "/api/users/{id}/menus": {
+      "get": {"summary": "Consultar menús asignados", "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}], "responses": {"200": {"description": "Menús del usuario"}, "403": {"description": "Sin permiso"}}},
+      "put": {"summary": "Reemplazar menús asignados","parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "integer"},"description": "ID del usuario"}],"requestBody": {"required": true,"content": {
+      "application/json": {"schema": {"type": "object","required": ["menuIds"],"properties": {"menuIds": {"type": "array","items": {"type": "integer"},"example": [1, 2, 3]}}},"example": {"menuIds": [1, 2, 3]}}}},"responses": {"200": {
+      "description": "Asignación actualizada"},"400": {"description": "Datos inválidos"},"403": {"description": "Sin permiso"},"404": {"description": "Usuario no encontrado"}}}
+
+    },
+    "/api/reports": {
+      "get": {"summary": "Acceso restringido de ejemplo", "responses": {"200": {"description": "Reporte autorizado"}, "403": {"description": "Acceso denegado"}}}
+    }
+  }
+}
